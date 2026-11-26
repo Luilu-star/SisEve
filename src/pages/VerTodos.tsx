@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronRight, Filter } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
-import Header from "../components/Header";
+import Header from "../components/Headers/Header";
 import "../styles/Complement.css";
 import fundo from "../assets/fundo.png";
 

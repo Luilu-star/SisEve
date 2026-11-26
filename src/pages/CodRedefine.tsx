@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "../styles/Home.css";
 
 function CodRedefine() {
+  const navigate = useNavigate();
   const [codigo, setCodigo] = useState(["", "", "", "", ""]);
 
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
@@ -27,10 +29,25 @@ function CodRedefine() {
     }
   };
 
+  // Só o clique no botão "Enviar" leva para a tela de redefinição
+  const handleEnviar = () => {
+    const codigoCompleto = codigo.join("");
+
+    // Código incompleto: não avança, só leva o cursor para o primeiro quadrado vazio
+    if (codigoCompleto.length < 5) {
+      inputsRef.current[codigo.findIndex((digito) => !digito)]?.focus();
+      return;
+    }
+
+    // TODO: validar o código na API antes de avançar.
+
+    // Segue para a tela de redefinição, levando o código para usar na troca da senha
+    navigate("/RedefinirSenha", { state: { codigo: codigoCompleto } });
+  };
+
+  // A tecla Enter não envia o formulário: a navegação fica só no botão
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-
-    // Aqui será realizada a validação do código.
   };
 
   return (
@@ -87,8 +104,9 @@ function CodRedefine() {
           </div>
 
           <button
-            type="submit"
+            type="button"
             className="recuperacao-senha-button"
+            onClick={handleEnviar}
           >
             Enviar
           </button>

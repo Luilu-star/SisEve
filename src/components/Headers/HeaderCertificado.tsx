@@ -1,20 +1,22 @@
 import { useEffect, useState } from "react";
-import {Menu, UserRound, Bell, Globe, ShieldCheck, CircleQuestionMark, ChevronLeft} from "lucide-react";
+import {Menu, Bell, UserRound, House, CalendarClock, CircleCheckBig, FileText, Settings, LogOut} from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import "../styles/Global.css";
-
+import "../../styles/Global.css";
+import IFCE from "../../assets/IFCE.webp";
 
 // Rotas do menu lateral
 const itensMenu = [
-  { rotulo: "Perfil", Icone: UserRound, rota: "/EditPerfil" },
-  { rotulo: "Notificações", Icone: Bell, rota: "/" },
-  { rotulo: "Segurança", Icone: ShieldCheck, rota: "/" },
-  { rotulo: "Idioma e Região", Icone: Globe, rota: "/" },
-  { rotulo: "Ajuda e Suporte", Icone: CircleQuestionMark, rota: "/" }
+  { rotulo: "Início", Icone: House, rota: "/principal" },
+  { rotulo: "Minhas Inscrições", Icone: CircleCheckBig, rota: "/Inscricoes" },
+  { rotulo: "Listas de espera", Icone: CalendarClock, rota: "/Espera" },
+  { rotulo: "Meus Certificados", Icone: FileText, rota: "/Certificados" }
 ];
 
-function HeaderConfig() {
+function Header() {
+  // Foto salva em EditPerfil
+  const fotoPerfil = localStorage.getItem("fotoPerfil");
+
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [menuAberto, setMenuAberto] = useState(false);
@@ -44,10 +46,11 @@ function HeaderConfig() {
           <button className="botao-menu" onClick={() => setMenuAberto(false)} aria-label="Fechar menu">
             <Menu />
           </button>
+          <span className="Sis">Sis<span className="Eve">Eve</span></span>
         </div>
 
         <nav>
-          {itensMenu.map(({ rotulo, Icone, rota }) => (
+          {itensMenu.map(({ rotulo, rota, Icone }) => (
             <button
               key={rota}
               className={pathname === rota ? "menu-item ativo" : "menu-item"}
@@ -60,30 +63,44 @@ function HeaderConfig() {
 
           <hr />
 
+          <button className="menu-item pequeno" onClick={() => irPara("/EditPerfil")}>
+            <Settings />
+            <span>Configurações</span>
+          </button>
         </nav>
 
-        <button className="menu-item pequeno inicio" onClick={() => irPara("/principal")}>
-          <ChevronLeft />
-          <span>Início</span>
+        <button className="menu-item pequeno sair" onClick={() => irPara("/")}>
+          <LogOut />
+          <span>Sair</span>
         </button>
       </aside>
 
       {/* HEADER */}
-      <header className="header-edit">
+      <header className="header">
         <div className="header-grupo">
           <button className="botao-menu" onClick={() => setMenuAberto(true)} aria-label="Abrir menu">
             <Menu />
           </button>
+          <div className="logo">
+            <img src={IFCE} alt="Instituto Federal Ceará" />
+          </div>
         </div>
-        <div className="edit-topo">
-          <h1>Perfil</h1>
-          <p className="subtitulo">
-            Atualize seus dados pessoais, foto de perfil e informações de contato.
-          </p>
+
+        <div className="header-grupo">
+          <button className="icone-header" aria-label="Notificações">
+            <Bell />
+          </button>
+          <button className="perfil" onClick={() => navigate("/perfil")} aria-label="Perfil">
+            {fotoPerfil ? (
+              <img className="icone-usuario" src={fotoPerfil} alt="Foto de perfil" />
+            ) : (
+              <UserRound />
+            )}
+          </button>
         </div>
       </header>
     </>
   );
 }
 
-export default HeaderConfig;
+export default Header;

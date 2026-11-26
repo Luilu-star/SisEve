@@ -20,8 +20,8 @@
 }
 
 .espera-topo h1 {
-  padding-left: calc(var(--u) * 25);     
-  font-size: calc(var(--u) * 50);
+  padding-left: calc(var(--u) * 25);      /* novo */
+  font-size: calc(var(--u) * 32);
   font-weight: 700;
 }
 
@@ -29,9 +29,9 @@
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 14);
-  margin-bottom: calc(var(--u) * 20); 
-  font-size: calc(var(--u) * 40);
-  font-weight: 600;
+  margin-bottom: calc(var(--u) * -4);     /* novo */
+  font-size: calc(var(--u) * 32);
+  font-weight: 700;
 }
 
 .espera-filtrar span {
@@ -40,9 +40,9 @@
 }
 
 .espera-filtrar svg {
-  width: calc(var(--u) * 50);
-  height: calc(var(--u) * 50);
-  stroke-width: 1.6;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  stroke-width: 1.4;
 }
 
 /* ===== LISTA ===== */
@@ -150,7 +150,7 @@
 
 .inscricoes-topo h1 {
   padding-left: calc(var(--u) * 25);      /* novo */
-  font-size: calc(var(--u) * 50);
+  font-size: calc(var(--u) * 32);
   font-weight: 700;
 }
 
@@ -158,9 +158,9 @@
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 14);
-  margin-bottom: calc(var(--u) * 20);     /* novo */
-  font-size: calc(var(--u) * 40);
-  font-weight: 600;
+  margin-bottom: calc(var(--u) * -4);     /* novo */
+  font-size: calc(var(--u) * 32);
+  font-weight: 700;
 }
 
 .inscricoes-filtrar span {
@@ -169,9 +169,9 @@
 }
 
 .inscricoes-filtrar svg {
-  width: calc(var(--u) * 50);
-  height: calc(var(--u) * 50);
-  stroke-width: 1.6;
+  width: calc(var(--u) * 40);
+  height: calc(var(--u) * 40);
+  stroke-width: 1.4;
 }
 
 /* ===== LISTA ===== */

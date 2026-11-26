@@ -2,8 +2,8 @@
 import { useEffect, useState } from "react";
 import {Menu, EllipsisVertical, House, CalendarClock, CircleCheckBig, FileText, Settings, LogOut, Share, SquarePen} from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
-import "../styles/Global.css";
-import IFCE from "../assets/IFCE.webp";
+import "../../styles/Global.css";
+import IFCE from "../../assets/IFCE.webp";
 
 const itensMenu = [
   { rotulo: "Início", Icone: House, rota: "/principal" },

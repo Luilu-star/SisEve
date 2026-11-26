@@ -14,6 +14,8 @@ import Inscricoes from "./pages/Inscricoes";
 import Certificados from "./pages/Certificados";
 import EditPerfil from "./pages/EditPerfil";
 import VerTodos from "./pages/VerTodos";
+import Pesquisa from "./pages/Pesquisa";
+import RedefinirSenha from "./pages/RedefinirSenha";
 
 function Router() {
   return (
@@ -33,6 +35,8 @@ function Router() {
         <Route path="/certificados" element={<Certificados />} />
         <Route path="/EditPerfil" element={<EditPerfil />} />
         <Route path="/Vertodos" element={<VerTodos />} />
+        <Route path="/pesquisa" element={<Pesquisa />} />
+        <Route path="/RedefinirSenha" element={<RedefinirSenha />} />
       </Routes>
     </BrowserRouter>
   );

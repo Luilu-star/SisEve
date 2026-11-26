@@ -1,4 +1,4 @@
-import HeaderCertificado from "../components/HeaderCertificado";
+import HeaderCertificado from "../components/Headers/HeaderCertificado";
 import { useMemo, useState } from "react";
 import {
   FileCheck,

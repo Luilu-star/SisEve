@@ -1,0 +1,443 @@
+/* ===== Fundo desfocado ===== */
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+/* ===== Caixa do popup ===== */
+.modal {
+  position: relative;
+  width: min(520px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-cabecalho h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.modal-cabecalho h2 svg {
+  width: 22px;
+  height: 22px;
+}
+
+.modal-cabecalho p {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+}
+
+.modal-fechar svg {
+  width: 20px;
+  height: 20px;
+}
+
+.modal-corpo {
+  margin-top: 20px;
+}
+
+.modal-rodape {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ===== Lista de opções com switch ===== */
+.modal-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.modal-opcao {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f3f3f3;
+  border-radius: 10px;
+}
+
+.modal-opcao-icone {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.modal-opcao-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modal-opcao-texto span {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* ===== Switch ===== */
+.switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: #c9c9c9;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.switch.ligado {
+  background: #2e7d32;
+}
+
+.switch-bolinha {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.2s;
+}
+
+.switch.ligado .switch-bolinha {
+  transform: translateX(20px);
+}
+
+/* ===== Formulários dentro do popup ===== */
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-campo label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.modal-campo input,
+.modal-campo select,
+.modal-campo textarea {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f3f3f3;
+  font-size: 1rem;
+}
+
+.modal-campo input:focus,
+.modal-campo select:focus,
+.modal-campo textarea:focus {
+  outline: 2px solid #2e7d32;
+  outline-offset: 1px;
+}
+
+.modal-dica {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.modal-erro {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #c0392b;
+}
+
+.modal-campo textarea {
+  min-height: 90px;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.modal-sucesso {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #2e7d32;
+}
+
+/* ===== Ajuda e Suporte / Segurança (seções que abrem e fecham) ===== */
+.ajuda-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ajuda-item {
+  background: #e3eee3;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ajuda-cabecalho {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 14px;
+  border: none;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ajuda-cabecalho > svg:first-child {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.ajuda-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ajuda-texto span {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.ajuda-seta {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s;
+}
+
+.ajuda-item.aberto .ajuda-seta {
+  transform: rotate(180deg);
+}
+
+/* Abre e fecha com animação suave (a altura cresce aos poucos) */
+.ajuda-corpo {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden; /* fechado: some da tela e do foco do teclado */
+  transition: grid-template-rows 0.25s ease, visibility 0.25s;
+}
+
+.ajuda-item.aberto .ajuda-corpo {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+
+.ajuda-corpo-recorte {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ajuda-corpo-conteudo {
+  padding: 0 14px 14px;
+}
+
+.ajuda-corpo .modal-form {
+  gap: 10px;
+}
+
+.ajuda-corpo .modal-campo {
+  gap: 4px;
+}
+
+.ajuda-corpo .modal-campo input,
+.ajuda-corpo .modal-campo textarea {
+  padding: 8px 10px;
+  font-size: 0.95rem;
+}
+
+.ajuda-corpo .modal-campo textarea {
+  min-height: 64px;
+  resize: none;
+}
+
+.ajuda-enviar {
+  align-self: flex-end;
+}
+
+/* ===== Campo de senha com olho ===== */
+.campo-senha {
+  position: relative;
+  display: flex;
+}
+
+.campo-senha input {
+  width: 100%;
+}
+
+.ajuda-corpo .campo-senha input,
+.campo-senha input {
+  padding-right: 38px;
+}
+
+.campo-senha-olho {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  display: flex;
+  padding: 2px;
+  border: none;
+  background: transparent;
+  color: #555;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.campo-senha-olho svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ===== Dispositivos conectados ===== */
+.dispositivos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dispositivo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.dispositivo > svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.dispositivo-texto {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dispositivo-texto span {
+  font-size: 0.78rem;
+  color: #666;
+}
+
+.dispositivo-etiqueta {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: #2e7d32;
+  color: #fff;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.dispositivo-sair {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+}
+
+.dispositivos-sair-todos {
+  display: block;
+  margin: 12px auto 0;
+  font-size: 0.85rem;
+}
+
+.dispositivos-vazio {
+  margin-top: 12px;
+  text-align: center;
+}
+
+/* ===== Idioma e Fuso horário (cartões com select) ===== */
+.opcao-cartao {
+  padding: 10px 14px 14px;
+  background: #e3eee3;
+  border-radius: 10px;
+}
+
+.opcao-cartao-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.opcao-cartao-topo > svg {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.opcao-cartao-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.opcao-cartao-texto label {
+  font-weight: 700;
+}
+
+.opcao-cartao-texto span {
+  font-size: 0.8rem;
+  color: #555;
+}
+
+.opcao-cartao select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background: #f3f3f3;
+  font-size: 0.95rem;
+}
+
+.opcao-cartao select:focus {
+  outline: 2px solid #2e7d32;
+  outline-offset: 1px;
+}

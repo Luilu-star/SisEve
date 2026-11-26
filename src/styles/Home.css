@@ -358,7 +358,6 @@ body {
 /* ==================== RECUPERAÇÃO DE SENHA ==================== */
 
 /* ==================== PÁGINA ==================== */
-
 /* PÁGINA */
 .recuperacao-senha-page {
   min-height: 100vh;
@@ -480,4 +479,138 @@ body {
   cursor: pointer;
   margin: 13% auto 0;
   align-self: center;
+}
+
+/* ============================================================
+   TELA: REDEFINIR SENHA (bloco novo, nada acima foi alterado)
+   Só estiliza esta tela: .redefinir-senha (cartão). O fundo da página
+   e o tamanho do cartão (485x650) vêm das regras .recuperacao-senha-*,
+   iguais aos da tela de código.
+   ============================================================ */
+
+/* CARTÃO: translúcido, com borda quase imperceptível */
+.recuperacao-senha-card.redefinir-senha {
+  max-width: calc(100vw - 32px);
+  border: 1px solid rgba(40, 118, 64, 0.4);
+  background: rgba(230, 230, 230, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* TÍTULO */
+.recuperacao-senha-card.redefinir-senha h1 {
+  margin: 0 0 8px 0;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #2b2b2b;
+}
+
+/* SUBTÍTULO */
+.redefinir-senha .redefinir-subtitulo {
+  margin: 0 0 40px 0;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #6b6b6b;
+}
+
+/* FORMULÁRIO (o Home.css já centraliza o form em coluna) */
+.redefinir-senha .redefinir-form {
+  gap: 0;
+}
+
+/* CAMPO (rótulo + input + dica) */
+.redefinir-senha .redefinir-campo {
+  width: min(390px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #2b2b2b;
+}
+
+.redefinir-senha .redefinir-campo + .redefinir-campo {
+  margin-top: 18px;
+}
+
+/* INPUT: borda fina e cinza, fundo claro */
+.redefinir-senha .redefinir-campo input {
+  width: 100%;
+  height: 56px;
+  padding: 0 16px;
+  border: 1px solid #7a7a7a;
+  border-radius: 8px;
+  background: #ededed;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  color: #2b2b2b;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.redefinir-senha .redefinir-campo input::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+/* FOCO: borda verde e um brilho suave, sem engrossar o traço */
+.redefinir-senha .redefinir-campo input:focus {
+  border-color: #287640;
+  box-shadow: 0 0 0 3px rgba(40, 118, 64, 0.18);
+}
+
+/* DICA abaixo do campo */
+.redefinir-senha .redefinir-ajuda {
+  font-size: 13px;
+  font-weight: 400;
+  color: #666;
+}
+
+/* ERRO: a área fica reservada para o botão não pular quando a mensagem aparece */
+.redefinir-senha .redefinir-erro {
+  width: min(390px, 100%);
+  min-height: 56px;
+  margin: 0;
+  padding-top: 10px;
+  box-sizing: border-box;
+  font-size: 15px;
+  color: #c00000;
+}
+
+.redefinir-senha .redefinir-campo input[aria-invalid="true"] {
+  border-color: #c00000;
+}
+
+/* BOTÃO (240x60 vem do .recuperacao-senha-button) */
+.redefinir-senha .recuperacao-senha-button {
+  max-width: 100%;
+  margin: 20px auto 0;
+  border-radius: 14px;
+  background: #286a3d;
+  font-size: 20px;
+  transition: filter 0.15s ease;
+}
+
+.redefinir-senha .recuperacao-senha-button:hover {
+  filter: brightness(1.1);
+}
+
+/* LINK */
+.redefinir-senha .redefinir-voltar {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #2d6a3e;
+  text-decoration: none;
+}
+
+.redefinir-senha .redefinir-voltar:hover {
+  text-decoration: underline;
 }

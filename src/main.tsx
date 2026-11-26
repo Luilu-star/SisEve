@@ -16,9 +16,13 @@ import Inscricoes from "./pages/Inscricoes";
 import Certificados from "./pages/Certificados";
 import EditPerfil from "./pages/EditPerfil";
 import VerTodos from "./pages/VerTodos";
+import Pesquisa from "./pages/Pesquisa";
+import RedefinirSenha from "./pages/RedefinirSenha";
+import { BuscaProvider } from "./components/BuscaContext";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
+    <BuscaProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
@@ -35,7 +39,10 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <Route path="/certificados" element={<Certificados />} />
         <Route path="/EditPerfil" element={<EditPerfil />} />
         <Route path="/Vertodos" element={<VerTodos />} />
+        <Route path="/pesquisa" element={<Pesquisa />} />
+        <Route path="/RedefinirSenha" element={<RedefinirSenha />} />
       </Routes>
     </BrowserRouter>
+    </BuscaProvider>
   </React.StrictMode>
 );

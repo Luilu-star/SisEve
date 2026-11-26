@@ -1,9 +1,10 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {Menu, Search, Bell, UserRound, House, CalendarClock, CircleCheckBig, FileText, Settings, LogOut} from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 
-import "../styles/Global.css";
-import IFCE from "../assets/IFCE.webp";
+import { useBusca } from "../BuscaContext";
+import "../../styles/Global.css";
+import IFCE from "../../assets/IFCE.webp";
 
 // Rotas do menu lateral
 const itensMenu = [
@@ -13,20 +14,46 @@ const itensMenu = [
   { rotulo: "Meus Certificados", Icone: FileText, rota: "/Certificados" }
 ];
 
-// Props opcionais: só a tela que quiser usar a pesquisa do header precisa passá-las.
-// As demais telas continuam usando <Header /> exatamente como antes.
+// Tela de resultados da pesquisa (confira se é o mesmo caminho do seu arquivo de rotas)
+const ROTA_PESQUISA = "/Pesquisa";
+const ROTA_PRINCIPAL = "/principal";
+
+// Props opcionais: só uma tela que queira controlar a pesquisa por conta própria
+// (como a VerTodos) precisa passá-las. Nesse caso o campo funciona como antes,
+// sem navegar para outra tela. As demais usam <Header /> normalmente.
 interface HeaderProps {
   busca?: string;
   onBuscaChange?: (valor: string) => void;
 }
 
-function Header({ busca, onBuscaChange }: HeaderProps) {
+function Header({ busca: buscaLocal, onBuscaChange }: HeaderProps) {
   // Foto salva em EditPerfil (null se ainda não existir)
   const fotoPerfil = localStorage.getItem("fotoPerfil");
+
+  // Texto da pesquisa compartilhado entre as telas (modo global)
+  const { busca: buscaGlobal, setBusca } = useBusca();
+
+  // Se a tela passou onBuscaChange, ela controla o campo (modo local)
+  const modoLocal = onBuscaChange !== undefined;
+  const busca = modoLocal ? buscaLocal ?? "" : buscaGlobal;
 
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [menuAberto, setMenuAberto] = useState(false);
+  const campoRef = useRef<HTMLInputElement>(null);
+
+  const naPesquisa = pathname.toLowerCase() === ROTA_PESQUISA.toLowerCase();
+
+  // Ao ir para a tela de pesquisa o Header é recriado: devolve o foco ao campo,
+  // com o cursor no fim do texto, para a pessoa continuar digitando
+  useEffect(() => {
+    const campo = campoRef.current;
+    if (!modoLocal && naPesquisa && busca && campo) {
+      campo.focus();
+      campo.setSelectionRange(campo.value.length, campo.value.length);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (!menuAberto) return;
@@ -37,7 +64,28 @@ function Header({ busca, onBuscaChange }: HeaderProps) {
 
   const irPara = (rota: string) => {
     setMenuAberto(false);
+    setBusca(""); // limpa a pesquisa ao navegar pelo menu
     navigate(rota);
+  };
+
+  const aoDigitar = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const valor = e.target.value;
+
+    // Modo local: só repassa o texto para a tela, sem navegar
+    if (onBuscaChange) {
+      onBuscaChange(valor);
+      return;
+    }
+
+    setBusca(valor);
+
+    if (valor.trim() !== "" && !naPesquisa) {
+      // Só vai para a tela de resultados depois que digitar algo
+      navigate(ROTA_PESQUISA);
+    } else if (valor.trim() === "" && naPesquisa) {
+      // Apagou tudo: volta para a tela principal
+      navigate(ROTA_PRINCIPAL);
+    }
   };
 
   return (
@@ -96,18 +144,25 @@ function Header({ busca, onBuscaChange }: HeaderProps) {
         <div className="header-grupo">
           <label className="campo-pesquisa">
             <input
+              ref={campoRef}
               type="text"
               placeholder="Pesquisar..."
-              // Controlado só quando a tela passa onBuscaChange; senão, fica como antes
-              value={onBuscaChange ? busca ?? "" : undefined}
-              onChange={onBuscaChange ? (e) => onBuscaChange(e.target.value) : undefined}
+              value={busca}
+              onChange={aoDigitar}
             />
             <Search />
           </label>
           <button className="icone-header" aria-label="Notificações">
             <Bell />
           </button>
-          <button className="perfil" onClick={() => navigate("/perfil")} aria-label="Perfil">
+          <button
+            className="perfil"
+            onClick={() => {
+              setBusca("");
+              navigate("/perfil");
+            }}
+            aria-label="Perfil"
+          >
             {fotoPerfil ? (
               <img className="icone-usuario" src={fotoPerfil} alt="Foto de perfil" />
             ) : (

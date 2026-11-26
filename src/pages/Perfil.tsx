@@ -5,10 +5,59 @@ import {FileText, FileCheck, CalendarCheck2, MapPin, Clock, Download} from "luci
 
 import fundo from "../assets/fundo.png";
 import IFCE from "../assets/IFCE.webp";
-import HeaderPerfil from "../components/HeaderPerfil";
+import imagemEvento from "../assets/Evento_2.png";
+import HeaderPerfil from "../components/Headers/HeaderPerfil";
+
+type EventoMostra = {
+  titulo: string;
+  imagem: string;
+};
+
+const EVENTO_PADRAO: EventoMostra = {
+  titulo: "Desafios e Perspectivas na Educação",
+  imagem: imagemEvento,
+};
+
+function lerEventos(): EventoMostra[] {
+  try {
+    const bruto = localStorage.getItem("eventosMostra");
+    // Nunca salvou: usa o evento padrão. Salvou lista vazia: respeita o vazio.
+    return bruto ? JSON.parse(bruto) : [EVENTO_PADRAO];
+  } catch {
+    return [EVENTO_PADRAO];
+  }
+}
+
+type PerfilDados = {
+  nome: string;
+  email: string;
+  matricula: string;
+  tipo: string;
+  descricao: string;
+};
+
+function lerPerfil(): PerfilDados {
+  const vazio: PerfilDados = {
+    nome: "",
+    email: "",
+    matricula: "",
+    tipo: "",
+    descricao: "",
+  };
+  try {
+    const bruto = localStorage.getItem("dadosPerfil");
+    return bruto ? { ...vazio, ...JSON.parse(bruto) } : vazio;
+  } catch {
+    return vazio;
+  }
+}
 
 function Perfil() {
-  const [descricao, setDescricao] = useState<string>("");
+  // Dados salvos em EditPerfil (lidos uma vez, na montagem)
+  const [perfil] = useState<PerfilDados>(lerPerfil);
+
+  // Eventos a mostra salvos em EditPerfil (lidos uma vez, na montagem)
+  const [eventosMostra] = useState<EventoMostra[]>(lerEventos);
 
   const certificados = [
     "Certificado de Oficina de Robótica",
@@ -16,16 +65,20 @@ function Perfil() {
     "Certificado da Palestra sobre IA"
   ];
 
-// Recupera as fotos salvas em EditPerfil
-const fotoFundo = localStorage.getItem("fotoFundo");
-const fotoPerfil = localStorage.getItem("fotoPerfil");
+  // Recupera as fotos salvas em EditPerfil (lidas uma vez, na montagem)
+  const [fotoFundo] = useState<string | null>(() =>
+    localStorage.getItem("fotoFundo")
+  );
+  const [fotoPerfil] = useState<string | null>(() =>
+    localStorage.getItem("fotoPerfil")
+  );
 
-const usuarios = {
-  nome: "S. Texeira",
-  cargo: "Estudante",
-  fotoFundo: fotoFundo || fundo,
-  fotoPerfil: fotoPerfil || IFCE
-};
+  const usuarios = {
+    nome: perfil.nome || "Nome não informado",
+    cargo: perfil.tipo || "Tipo de usuário não informado",
+    fotoFundo: fotoFundo || fundo,
+    fotoPerfil: fotoPerfil || IFCE
+  };
 
   const eventos = [
     {
@@ -64,7 +117,7 @@ const usuarios = {
                   </a>
 
                   <button
-                    className="botao-download"               
+                    className="botao-download"
                   >
                     <Download className="icone-download" />
                     Baixar Certificado
@@ -122,30 +175,28 @@ const usuarios = {
             <section className="secao-descricao">
               <h3>Descrição</h3>
 
-              <textarea
-                className="campo-descricao"
-                value={descricao}
-                onChange={(e) => setDescricao(e.target.value)}
-                placeholder="Escreva uma descrição sobre você..."
-                rows={5}
-              />
+              <p className="campo-descricao">
+                {perfil.descricao || "Nenhuma descrição adicionada ainda."}
+              </p>
             </section>
 
             <section className="secao-participados">
               <h3>Eventos participados</h3>
 
               <div className="imagens-eventos">
-                <img
-                  className="imagem-evento"
-                  src={IFCE}
-                  alt="Primeiro evento participado"
-                />
-
-                <img
-                  className="imagem-evento"
-                  src={IFCE}
-                  alt="Segundo evento participado"
-                />
+                {eventosMostra.length === 0 ? (
+                  <p>Nenhum evento em destaque.</p>
+                ) : (
+                  eventosMostra.map((evento) => (
+                    <img
+                      className="imagem-evento"
+                      key={evento.titulo}
+                      src={evento.imagem}
+                      alt={evento.titulo}
+                      title={evento.titulo}
+                    />
+                  ))
+                )}
               </div>
             </section>
           </div>
