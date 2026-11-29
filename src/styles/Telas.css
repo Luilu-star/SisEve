@@ -7,7 +7,7 @@
 }
 
 .espera-conteudo {
-  padding: 0 calc(var(--u) * 53) calc(var(--u) * 60);
+  padding: calc(var(--u) * 10) calc(var(--u) * 52) calc(var(--u) * 40);
 }
 
 /* ===== TÍTULO + FILTRAR ===== */
@@ -16,7 +16,7 @@
   display: flex;
   align-items: flex-end;               
   justify-content: space-between;
-  margin-bottom: calc(var(--u) * 20);     
+  margin-bottom: calc(var(--u) * 40);     
 }
 
 .espera-topo h1 {
@@ -137,7 +137,7 @@
 }
 
 .inscricoes-conteudo {
-  padding: 0 calc(var(--u) * 53) calc(var(--u) * 60);
+  padding: calc(var(--u) * 10) calc(var(--u) * 52) calc(var(--u) * 40);
 }
 
 /* ===== TÍTULO + FILTRAR ===== */
@@ -145,7 +145,7 @@
   display: flex;
   align-items: flex-end;                  /* era center */
   justify-content: space-between;
-  margin-bottom: calc(var(--u) * 20);     /* era 60 */
+  margin-bottom: calc(var(--u) * 40);     /* era 60 */
 }
 
 .inscricoes-topo h1 {
