@@ -13,8 +13,8 @@ const eventos = [
   "Pesquisa, Ciência e Inovação",
   "Gestão e Inovação no Ensino Superior",
   "Metodologias Ativas na Educação",
-  "Desafios e Perspectivas na Educação"
-].map((titulo) => ({ titulo, imagem: fundo }));
+  "Desafios e Perspectivas na Educação",
+].map((titulo, i) => ({ id: String(i + 1), titulo, imagem: fundo }));
 
 export default function Principal() {
   const navigate = useNavigate();
@@ -61,9 +61,13 @@ export default function Principal() {
 
         <div className="lista-eventos">
           {eventos.map((e) => (
-            <div className="evento-card" key={e.titulo}>
+            <button
+              key={e.id}
+              className="evento-card"
+              onClick={() => navigate(`/evento/${e.id}`)}
+            >
               <img src={e.imagem} alt={e.titulo} />
-            </div>
+            </button>
           ))}
         </div>
       </section>

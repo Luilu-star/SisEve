@@ -179,32 +179,17 @@ function EditPerfil() {
 
               <div className="edit-campo">
                 <label htmlFor="email">E-mail</label>
-                <input
-                  type="text"
-                  id="email"
-                  value={dados.email}
-                  onChange={alterarCampo}
-                />
+                <input type="text" id="email" value={dados.email} disabled />
               </div>
 
               <div className="edit-campo">
                 <label htmlFor="matricula">Matrícula/SIAPE</label>
-                <input
-                  type="text"
-                  id="matricula"
-                  value={dados.matricula}
-                  onChange={alterarCampo}
-                />
+                <input type="text" id="matricula" value={dados.matricula} disabled />
               </div>
 
               <div className="edit-campo">
                 <label htmlFor="tipo">Tipo de usuário</label>
-                <input
-                  type="text"
-                  id="tipo"
-                  value={dados.tipo}
-                  onChange={alterarCampo}
-                />
+                <input type="text" id="tipo" value={dados.tipo} disabled />
               </div>
             </form>
           </section>

@@ -1,3 +1,4 @@
+
 import { Route, Routes, BrowserRouter } from "react-router-dom";
 
 import Home from "./pages/Home";
@@ -16,6 +17,7 @@ import EditPerfil from "./pages/EditPerfil";
 import VerTodos from "./pages/VerTodos";
 import Pesquisa from "./pages/Pesquisa";
 import RedefinirSenha from "./pages/RedefinirSenha";
+import TelaEvento from "./pages/TelaEvento";
 
 function Router() {
   return (
@@ -37,6 +39,9 @@ function Router() {
         <Route path="/Vertodos" element={<VerTodos />} />
         <Route path="/pesquisa" element={<Pesquisa />} />
         <Route path="/RedefinirSenha" element={<RedefinirSenha />} />
+
+        <Route path="/evento/:id" element={<TelaEvento />} />
+
       </Routes>
     </BrowserRouter>
   );

@@ -20,12 +20,13 @@
 }
 
 .espera-topo h1 {
-  padding-left: calc(var(--u) * 25);      /* novo */
+  padding-left: calc(var(--u) * 32);      /* novo */
   font-size: calc(var(--u) * 32);
   font-weight: 700;
 }
 
 .espera-filtrar {
+    padding-right: calc(var(--u) * 32);  
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 14);
@@ -149,12 +150,13 @@
 }
 
 .inscricoes-topo h1 {
-  padding-left: calc(var(--u) * 25);      /* novo */
+  padding-left: calc(var(--u) * 32);      /* novo */
   font-size: calc(var(--u) * 32);
   font-weight: 700;
 }
 
 .inscricoes-filtrar {
+  padding-right: calc(var(--u) * 32);     /* novo */
   display: flex;
   align-items: center;
   gap: calc(var(--u) * 14);
@@ -564,5 +566,357 @@
   .celula-status,
   .celula-acoes {
     text-align: left;
+  }
+}
+
+/* ========== TELA AO ABRIR O EVENTO ============*/
+.evento-page {
+  --verde: #2b5a3a;
+  --verde-card: #d3e4d8;
+  --verde-borda: #8fb59d;
+  --verde-tag: #dce8e0;
+  --texto: #1c1c1c;
+  --cinza: #5d5d5d;
+  --perigo: #e0554f;
+  --perigo-escuro: #c0392b;
+  --perigo-claro: #fdf1f0;
+
+  min-height: 100vh;
+  background: #fff;
+  color: var(--texto);
+}
+
+.ev-vazio {
+  padding: 48px;
+  text-align: center;
+}
+
+/* ---------- Layout ---------- */
+.ev-main {
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 72px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 52px 32px 40px 96px;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* ---------- Coluna esquerda ---------- */
+.ev-info h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+.ev-tags {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.ev-tags span {
+  background: rgba(4, 99, 59, 0.2);
+  color: #296138;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.ev-desc {
+  color: var(--cinza);
+  font-size: 16px;
+  line-height: 1.7;
+  margin: 0 0 40px;
+}
+
+.ev-dados {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 16px;
+  border-top: 1px solid #bdbdbd;
+  padding-top: 24px;
+}
+
+.ev-dados > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ev-dados strong {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+}
+
+.ev-dados span {
+  color: var(--cinza);
+  font-size: 14px;
+}
+
+.ev-dados-local {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Lado direito ---------- */
+.ev-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Organizador */
+.ev-org {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ev-avatar {
+  width: 48px;
+  height: 48px;
+  border: 1.5px solid #8a8a8a;
+  border-radius: 50%;
+  color: #6b6b6b;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.ev-org-nome {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-org-nome strong {
+  font-size: 18px;
+}
+
+.ev-org-nome span {
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+.ev-mais {
+  width: 52px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+/* Imagem do evento */
+.ev-imagem-box {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ev-imagem-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Vagas + botão */
+.ev-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+
+.ev-vagas {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--cinza);
+}
+
+/* ---------- Card verde (cargo e confirmação) ---------- */
+.ev-card {
+  background: var(--verde-card);
+  border: 2px solid var(--verde-borda);
+  border-radius: 20px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 420px;
+}
+
+.ev-card-topo {
+  text-align: center;
+}
+
+.ev-card h2 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ev-card-topo p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--cinza);
+}
+
+/* ---------- Botões ---------- */
+.ev-btn {
+  background: var(--verde);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 32px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.ev-btn:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+.ev-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ev-btn-centro {
+  align-self: center;
+}
+
+.ev-btn-perigo {
+  background: var(--perigo);
+}
+
+/* ---------- Seleção de cargo ---------- */
+.ev-cargos {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.ev-cargo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 16px;
+  min-height: 220px;
+  border: 2px solid #9db5a5;
+  border-radius: 14px;
+  background: #b7cbbd;
+  color: var(--texto);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ev-cargo:hover {
+  background: #c6d7cb;
+}
+
+.ev-cargo strong {
+  font-size: 16px;
+}
+
+.ev-cargo > span:last-child {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--cinza);
+}
+
+.ev-cargo[aria-pressed="true"] {
+  background: #e9f7ee;
+  border-color: var(--verde);
+}
+
+/* Selo de check do cargo selecionado */
+.ev-cargo-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  color: var(--verde);
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Confirmado ---------- */
+.ev-card-confirmado {
+  background: #eff8f1;
+  border: 1.5px solid var(--verde);
+  border-radius: 16px;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding: 40px 32px 32px;
+  gap: 32px;
+}
+
+.ev-card-confirmado h2 {
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ev-check {
+  color: var(--verde);
+  display: grid;
+  place-items: center;
+}
+
+.ev-aviso {
+  margin: 0;
+  max-width: 340px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: #8a8a8a;
+}
+
+/* ---------- Cancelado (reaproveita o layout do confirmado) ---------- */
+.ev-card-cancelado {
+  background: var(--perigo-claro);
+  border-color: var(--perigo-escuro);
+}
+
+.ev-check-cancelado {
+  color: var(--perigo-escuro);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .ev-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px 16px;
+  }
+
+  .ev-cargos {
+    grid-template-columns: 1fr;
   }
 }
