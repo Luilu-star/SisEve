@@ -1,4 +1,4 @@
-import HeaderCertificado from "../components/Headers/HeaderCertificado";
+import HeaderCertificado from "../../components/Headers/HeaderCertificado";
 import { useMemo, useState } from "react";
 import {
   FileCheck,
@@ -8,7 +8,7 @@ import {
   Download,
   Image as ImageIcon,
 } from "lucide-react";
-import "../styles/Telas.css";
+import "../../styles/Usuario/Telas.css";
 
 type StatusCertificado = "Disponível" | "Em processamento" | "Indisponível";
 type Ordenacao = "Recentes" | "Relevantes" | "A-Z";

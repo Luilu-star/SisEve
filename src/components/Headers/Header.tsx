@@ -124,7 +124,7 @@ function Header({ busca: buscaLocal, onBuscaChange }: HeaderProps) {
           </button>
         </nav>
 
-        <button className="menu-item pequeno sair" onClick={() => irPara("/")}>
+        <button className="menu-item pequeno sair" onClick={() => irPara("/CriarEvento")}>
           <LogOut />
           <span>Sair</span>
         </button>

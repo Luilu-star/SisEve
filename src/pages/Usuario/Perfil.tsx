@@ -1,12 +1,20 @@
+
 import { useState } from "react";
-import "../styles/Principal.css";
+import "../../styles/Usuario/Principal.css";
 
-import {FileText, FileCheck, CalendarCheck2, MapPin, Clock, Download} from "lucide-react";
+import {
+  FileText,
+  FileCheck,
+  CalendarCheck2,
+  MapPin,
+  Clock,
+  Download,
+  UserRound
+} from "lucide-react";
 
-import fundo from "../assets/fundo.png";
-import IFCE from "../assets/IFCE.webp";
-import imagemEvento from "../assets/Evento_2.png";
-import HeaderPerfil from "../components/Headers/HeaderPerfil";
+import fundo from "../../assets/fundo.png";
+import imagemEvento from "../../assets/Evento_2.png";
+import HeaderPerfil from "../../components/Headers/HeaderPerfil";
 
 type EventoMostra = {
   titulo: string;
@@ -21,7 +29,6 @@ const EVENTO_PADRAO: EventoMostra = {
 function lerEventos(): EventoMostra[] {
   try {
     const bruto = localStorage.getItem("eventosMostra");
-    // Nunca salvou: usa o evento padrão. Salvou lista vazia: respeita o vazio.
     return bruto ? JSON.parse(bruto) : [EVENTO_PADRAO];
   } catch {
     return [EVENTO_PADRAO];
@@ -44,6 +51,7 @@ function lerPerfil(): PerfilDados {
     tipo: "",
     descricao: "",
   };
+
   try {
     const bruto = localStorage.getItem("dadosPerfil");
     return bruto ? { ...vazio, ...JSON.parse(bruto) } : vazio;
@@ -53,10 +61,10 @@ function lerPerfil(): PerfilDados {
 }
 
 function Perfil() {
-  // Dados salvos em EditPerfil (lidos uma vez, na montagem)
+  // Dados salvos em EditPerfil
   const [perfil] = useState<PerfilDados>(lerPerfil);
 
-  // Eventos a mostra salvos em EditPerfil (lidos uma vez, na montagem)
+  // Eventos a mostra salvos em EditPerfil
   const [eventosMostra] = useState<EventoMostra[]>(lerEventos);
 
   const certificados = [
@@ -65,10 +73,11 @@ function Perfil() {
     "Certificado da Palestra sobre IA"
   ];
 
-  // Recupera as fotos salvas em EditPerfil (lidas uma vez, na montagem)
+  // Recupera as fotos salvas em EditPerfil
   const [fotoFundo] = useState<string | null>(() =>
     localStorage.getItem("fotoFundo")
   );
+
   const [fotoPerfil] = useState<string | null>(() =>
     localStorage.getItem("fotoPerfil")
   );
@@ -77,7 +86,7 @@ function Perfil() {
     nome: perfil.nome || "Nome não informado",
     cargo: perfil.tipo || "Tipo de usuário não informado",
     fotoFundo: fotoFundo || fundo,
-    fotoPerfil: fotoPerfil || IFCE
+    fotoPerfil: fotoPerfil
   };
 
   const eventos = [
@@ -116,9 +125,7 @@ function Perfil() {
                     {certificado}
                   </a>
 
-                  <button
-                    className="botao-download"
-                  >
+                  <button className="botao-download">
                     <Download className="icone-download" />
                     Baixar Certificado
                   </button>
@@ -157,13 +164,26 @@ function Perfil() {
 
         <aside className="card-perfil">
           <div className="capa-perfil">
-            <img className="icone-capa" src={usuarios.fotoFundo} alt="Capa do perfil" />
+            <img
+              className="icone-capa"
+              src={usuarios.fotoFundo}
+              alt="Capa do perfil"
+            />
           </div>
 
           <div className="conteudo-perfil">
             <div className="identificacao-perfil">
+
               <div className="avatar-perfil">
-                <img className="icone-usuario" src={usuarios.fotoPerfil} alt="Foto de perfil" />
+                {usuarios.fotoPerfil ? (
+                  <img
+                    className="icone-usuario"
+                    src={usuarios.fotoPerfil}
+                    alt="Foto de perfil"
+                  />
+                ) : (
+                  <UserRound className="icone-usuario-padrao" />
+                )}
               </div>
 
               <div className="dados-usuario">

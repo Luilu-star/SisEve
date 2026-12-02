@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Clock, CalendarDays, MapPin, Lock, Filter } from "lucide-react";
 
-import Header from "../components/Headers/Header";
-import "../styles/Telas.css";
-import fundo from "../assets/fundo.png";
+import Header from "../../components/Headers/Header";
+import "../../styles/Usuario/Telas.css";
+import fundo from "../../assets/fundo.png";
 
 type Inscricoes = {
   id: number;

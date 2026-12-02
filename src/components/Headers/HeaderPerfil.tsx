@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import {Menu, EllipsisVertical, House, CalendarClock, CircleCheckBig, FileText, Settings, LogOut, Share, SquarePen} from "lucide-react";
+import {Menu, EllipsisVertical, House, CalendarClock, CircleCheckBig, FileText, Settings, LogOut, SquarePen} from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import "../../styles/Global.css";
 import IFCE from "../../assets/IFCE.webp";
@@ -113,12 +113,8 @@ function HeaderPerfil() {
 
           {editarPerfil && (
             <div className="popup">
-              <button onClick={() => setEditarPerfil(false)}>
-                <Share />
-                <span>Compartilhar Perfil</span>
-              </button>
 
-              <button onClick={() => setEditarPerfil(false)}>
+              <button onClick={() => irPara("/EditPerfil")}>
                 <SquarePen />
                 <span>Editar Perfil</span>
               </button>

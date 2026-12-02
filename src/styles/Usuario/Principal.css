@@ -125,6 +125,7 @@
   proporções da imagem em qualquer monitor.
   Todos os números abaixo (calc(var(--pu) * N)) são os px medidos no Figma.
 */
+
 .pagina-perfil {
   --pbase: clamp(0.72px, 0.06614vw, 1.5px);
   --pu: var(--pbase);
@@ -169,12 +170,21 @@
   flex-shrink: 0;
 }
 
+/* FOTO DE PERFIL */
+
 .icone-usuario {
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-  stroke-width: 1.3;
+}
+
+.icone-usuario-padrao {
+  width: calc(var(--pu) * 55);
+  height: calc(var(--pu) * 55);
+  color: #28623b;
+  stroke-width: 1.5;
+  flex-shrink: 0;
 }
 
 .icone-capa {
@@ -184,8 +194,6 @@
 }
 
 /* ESTRUTURA PRINCIPAL */
-/* flex: 1 + align-content: center → o conteúdo ocupa a altura da tela e fica
-   centralizado na vertical, sem sobrar um bloco vazio embaixo */
 
 .pagina-perfil .conteudo-principal {
   flex: 1;
@@ -200,7 +208,6 @@
 }
 
 .coluna-esquerda {
-  /* Escala só dos cards da esquerda: 0.88 = 88% do design (use 1 para o tamanho original) */
   --pu: calc(var(--pbase) * 0.88);
 
   width: calc(var(--pu) * 642);
@@ -297,7 +304,6 @@
   margin-bottom: calc(var(--pu) * 28);
 }
 
-/* escopo .card-eventos: evita que esse padding afete a lista da tela Principal */
 .card-eventos .lista-eventos {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -340,12 +346,11 @@
 /* PAINEL DO PERFIL */
 
 .card-perfil {
-  /* Escala só do painel: 0.88 = 88% do tamanho do design (use 1 para o tamanho original) */
   --pu: calc(var(--pbase) * 0.88);
 
   width: calc(var(--pu) * 507);
-  margin-top: calc(var(--pbase) * -45);   /* mais negativo = mais alto; 0 = alinhado com os cards da esquerda */
-  margin-left: calc(var(--pbase) * 40);   /* empurra o card para a direita */
+  margin-top: calc(var(--pbase) * -45);
+  margin-left: calc(var(--pbase) * 40);
   min-width: 0;
   overflow: hidden;
   border: calc(var(--pu) * 1.5) solid #171717;

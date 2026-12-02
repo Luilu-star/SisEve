@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { User, FileText, Camera, UserRound, CircleMinus, Plus } from "lucide-react";
 
-import HeaderEdits, { type Aba } from "../components/Headers/HeaderEdits";
-import ModalNotificacoes from "../components/ModalEdit/ModalNotificacoes";
-import ModalSeguranca from "../components/ModalEdit/ModalSeguranca";
-import ModalIdioma from "../components/ModalEdit/ModalIdioma";
-import ModalAjuda from "../components/ModalEdit/ModalAjuda";
-import imagemEvento from "../assets/Evento_2.png";
-import "../styles/Configuracoes.css";
+import HeaderEdits, { type Aba } from "../../components/Headers/HeaderEdits";
+import ModalNotificacoes from "../../components/ModalEdit/ModalNotificacoes";
+import ModalSeguranca from "../../components/ModalEdit/ModalSeguranca";
+import ModalIdioma from "../../components/ModalEdit/ModalIdioma";
+import ModalAjuda from "../../components/ModalEdit/ModalAjuda";
+import imagemEvento from "../../assets/Evento_2.png";
+import "../../styles/Usuario/Configuracoes.css";
 
 const TAMANHO_MAXIMO = 2 * 1024 * 1024; // 2 MB
 

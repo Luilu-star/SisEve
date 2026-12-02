@@ -1,0 +1,520 @@
+.ce-page {
+  --verde: #2b5a3a;
+  --campo: #dce8e0;
+  --campo-texto: #4f5f55;
+  --perigo: #d9493f;
+  --texto: #1c1c1c;
+
+  min-height: 100vh;
+  background: #fff;
+  color: var(--texto);
+}
+
+/* ---------- Layout ---------- */
+.ce-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  gap: 80px;
+  width: 100%;
+  padding: 48px 32px 48px 96px;
+  box-sizing: border-box;
+  align-items: start;
+}
+
+/* ---------- Campos (base) ---------- */
+.ce-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ce-campo label {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Escopo: só inputs do conteúdo e do popup, nunca do header */
+.ce-main input,
+.ce-main textarea,
+.ce-modal input,
+.ce-modal textarea {
+  background: var(--campo);
+  color: var(--campo-texto);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: inherit;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.ce-main input::placeholder,
+.ce-main textarea::placeholder,
+.ce-modal input::placeholder,
+.ce-modal textarea::placeholder {
+  color: #7d8f84;
+}
+
+.ce-main input:focus,
+.ce-main textarea:focus,
+.ce-modal input:focus,
+.ce-modal textarea:focus {
+  border-color: var(--verde);
+}
+
+.ce-main textarea,
+.ce-modal textarea {
+  min-height: 160px;
+  resize: vertical;
+}
+
+/* Remove as setinhas do input number */
+.ce-main input[type="number"]::-webkit-inner-spin-button,
+.ce-main input[type="number"]::-webkit-outer-spin-button,
+.ce-modal input[type="number"]::-webkit-inner-spin-button,
+.ce-modal input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.ce-main input[type="number"],
+.ce-modal input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* ---------- Coluna esquerda ---------- */
+.ce-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ce-form > .ce-campo:first-child input {
+  width: 100%;
+  max-width: 320px;
+}
+
+.ce-form > .ce-campo textarea {
+  width: 100%;
+  max-width: 440px;
+}
+
+.ce-linha-campos {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.ce-horario {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ce-horario input {
+  width: 120px;
+}
+
+.ce-horario span {
+  font-weight: 700;
+}
+
+.ce-linha-campos > .ce-campo:last-child input {
+  width: 170px;
+}
+
+.ce-campo-local .ce-input-icone {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+}
+
+.ce-input-icone svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--campo-texto);
+  pointer-events: none;
+}
+
+.ce-input-icone input {
+  width: 100%;
+  padding-left: 40px;
+}
+
+/* ---------- Coluna direita ---------- */
+.ce-lado {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ce-imagem-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ce-imagem-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ce-trocar-imagem {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Área vazia de upload */
+.ce-imagem-vazia {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--campo);
+  border: 2px dashed #9db5a5;
+  border-radius: 16px;
+  color: var(--campo-texto);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.ce-imagem-vazia:hover {
+  background: #cfe0d5;
+  border-color: var(--verde);
+}
+
+.ce-imagem-vazia strong {
+  font-size: 15px;
+  color: var(--texto);
+}
+
+.ce-imagem-vazia span {
+  font-size: 12px;
+}
+
+/* Botão de remover a imagem carregada */
+.ce-remover-imagem {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--texto);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ce-remover-imagem:hover {
+  background: #fff;
+  color: var(--perigo);
+}
+
+/* Mensagem de erro do upload */
+.ce-erro {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--perigo);
+}
+
+/* ---------- Vagas e ações ---------- */
+.ce-linha-vagas {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.ce-campo-vagas input {
+  width: 72px;
+  height: 44px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.ce-acoes {
+  width: 280px;
+}
+
+/* Título e botão "+" na mesma linha */
+.ce-acoes-topo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ce-acoes-titulo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--texto);
+  cursor: pointer;
+}
+
+.ce-seta {
+  transition: transform 0.15s;
+}
+
+.ce-seta.aberta {
+  transform: rotate(180deg);
+}
+
+.ce-mais {
+  width: 56px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: filter 0.15s;
+}
+
+.ce-mais:hover {
+  filter: brightness(1.2);
+}
+
+.ce-acoes-lista {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 8px;
+  background: var(--campo);
+  border: 1px solid #b9cbbf;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ce-acoes-lista li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.ce-acoes-lista li:hover {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.ce-acoes-lista strong {
+  display: block;
+  font-size: 13px;
+}
+
+.ce-acoes-lista span {
+  font-size: 11px;
+  color: var(--campo-texto);
+}
+
+.ce-acoes-lista li > div {
+  flex: 1;
+}
+
+/* Botão de remover ação (aparece ao passar o mouse) */
+.ce-acao-remover {
+  background: none;
+  border: none;
+  padding: 4px;
+  border-radius: 6px;
+  color: var(--campo-texto);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.ce-acoes-lista li:hover .ce-acao-remover,
+.ce-acao-remover:focus-visible {
+  opacity: 1;
+}
+
+.ce-acao-remover:hover {
+  color: var(--perigo);
+}
+
+/* ---------- Botões ---------- */
+.ce-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+.ce-btn {
+  min-width: 140px;
+  padding: 11px 24px;
+  border: none;
+  border-radius: 8px;
+  background: var(--verde);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s;
+}
+
+.ce-btn:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+
+.ce-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ce-btn-perigo {
+  background: var(--perigo);
+}
+
+/* ---------- Popup ---------- */
+.ce-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.ce-modal {
+  width: 100%;
+  max-width: 460px;
+  background: #e8e8e8;
+  border-radius: 10px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+.ce-modal h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ce-modal textarea {
+  min-height: 100px;
+}
+
+.ce-modal-linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.ce-icones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 220px;
+}
+
+.ce-icone {
+  width: 42px;
+  height: 42px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--campo);
+  color: var(--campo-texto);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.ce-icone[aria-pressed="true"] {
+  border-color: var(--verde);
+  color: var(--verde);
+  background: #fff;
+}
+
+.ce-campo-capacidade input {
+  width: 90px;
+  height: 42px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.ce-modal-botoes {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 8px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .ce-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 24px 16px;
+  }
+
+  .ce-form > .ce-campo:first-child input,
+  .ce-form > .ce-campo textarea {
+    max-width: none;
+  }
+
+  .ce-linha-campos {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .ce-linha-vagas {
+    flex-wrap: wrap;
+  }
+
+  .ce-acoes {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  .ce-botoes {
+    justify-content: center;
+  }
+}

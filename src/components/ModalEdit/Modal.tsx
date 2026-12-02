@@ -1,7 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
 
-import "../../styles/Modal.css";
+import "../../styles/Usuario/Modal.css";
 
 interface ModalProps {
   titulo: string;

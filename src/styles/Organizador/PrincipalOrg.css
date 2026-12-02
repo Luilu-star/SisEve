@@ -1,0 +1,198 @@
+.org-home {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #fff;
+  color: #1b1b1b;
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+}
+
+/* ===== BANNERS ===== */
+.org-area-banners {
+  padding: calc(var(--u) * 60) 0 calc(var(--u) * 36);
+  background: var(--claro);
+  overflow: hidden;
+}
+
+.org-banners {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 140);
+}
+
+.org-banner {
+  flex: 0 0 calc(var(--u) * 848);
+  aspect-ratio: 848 / 397;
+  border: 0;
+  padding: 0;
+  border-radius: calc(var(--u) * 14);
+  background: var(--card);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.org-banner img,
+.org-evento-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.org-indicadores {
+  display: flex;
+  justify-content: center;
+  gap: calc(var(--u) * 17);
+  margin-top: calc(var(--u) * 44);
+}
+
+.org-indicador {
+  width: calc(var(--u) * 13);
+  height: calc(var(--u) * 13);
+  border: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: #aab5ae;
+  cursor: pointer;
+}
+
+.org-indicador.ativo {
+  background: #3f4642;
+}
+
+/* ===== RECENTES ===== */
+/* flex: 1 faz a seção ocupar o resto da altura da tela (sem sobra em branco) */
+.org-recentes {
+  flex: 1;
+  padding: calc(var(--u) * 48) calc(var(--u) * 53) calc(var(--u) * 30);
+}
+
+.org-titulo-recentes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: calc(var(--u) * 30);
+}
+
+.org-titulo-recentes h1 {
+  margin: 0 0 0 calc(var(--u) * -14);
+  font-size: calc(var(--u) * 38);
+}
+
+.org-ver-todos {
+  --i: 30;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 12);
+  font-size: calc(var(--u) * 27);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* minmax(0, 1fr): garante 5 colunas e impede a imagem de alargar as colunas */
+.org-lista-eventos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--u) * 32);
+  width: 100%;
+}
+
+.org-evento-card {
+  width: auto;
+  height: auto;
+  min-width: 0;
+  aspect-ratio: 337 / 202;
+  border: 0;
+  padding: 0;
+  border-radius: calc(var(--u) * 14);
+  background: var(--card);
+  box-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 8) rgb(0 0 0 / 0.18);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* ===== BOTÃO FLUTUANTE "+" (criar evento) ===== */
+.org-criar {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  width: 64px;
+  height: 64px;
+  border: none;
+  border-radius: 50%;
+  background: #0f9d58;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s, filter 0.15s;
+  z-index: 50;
+}
+
+.org-criar:hover {
+  transform: scale(1.06);
+  filter: brightness(1.1);
+}
+
+.org-criar:active {
+  transform: scale(0.97);
+}
+
+.org-criar:focus-visible {
+  outline: 3px solid rgba(15, 157, 88, 0.4);
+  outline-offset: 3px;
+}
+
+/* ===== CELULAR / TABLET ===== */
+@media (max-width: 800px) {
+  .org-area-banners {
+    padding: 20px 0 16px;
+  }
+
+  .org-banners {
+    gap: 3vw;
+  }
+
+  .org-banner {
+    flex-basis: 84vw;
+  }
+
+  .org-indicadores {
+    margin-top: 14px;
+  }
+
+  .org-recentes {
+    padding: 20px 16px 28px;
+  }
+
+  .org-titulo-recentes h1 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .org-ver-todos {
+    --i: 16;
+    font-size: 15px;
+  }
+
+  .org-lista-eventos {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .org-evento-card {
+    flex: 0 0 64vw;
+    scroll-snap-align: start;
+  }
+
+  .org-criar {
+    right: 20px;
+    bottom: 20px;
+    width: 56px;
+    height: 56px;
+  }
+}
