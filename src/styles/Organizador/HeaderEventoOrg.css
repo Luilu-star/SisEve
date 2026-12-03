@@ -1,0 +1,82 @@
+/* Header da tela de detalhes do evento.
+   Usa a variável --pu definida na página que o contém (.pagina-ev). */
+
+.hev-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  box-sizing: border-box;
+  height: calc(var(--pu) * 107);
+  padding: calc(var(--pu) * 24) calc(var(--pu) * 29) 0 calc(var(--pu) * 25);
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+.hev-voltar {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pu) * 20);
+  margin-top: calc(var(--pu) * 12);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #555555;
+  font-family: inherit;
+  font-size: calc(var(--pu) * 24);
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.hev-voltar:hover {
+  color: #28623b;
+}
+
+.hev-voltar:focus-visible,
+.hev-perfil:focus-visible {
+  outline: 2px solid #28623b;
+  outline-offset: 3px;
+}
+
+.hev-icone-voltar {
+  width: calc(var(--pu) * 34);
+  height: calc(var(--pu) * 34);
+  color: #28623b;
+  stroke-width: 2;
+  flex-shrink: 0;
+}
+
+.hev-perfil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(var(--pu) * 70);
+  height: calc(var(--pu) * 70);
+  padding: 0;
+  border: calc(var(--pu) * 2) solid #d9dcde;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.hev-perfil:hover {
+  background-color: #f0f7f2;
+}
+
+.hev-icone-perfil {
+  width: calc(var(--pu) * 38);
+  height: calc(var(--pu) * 38);
+  color: #28623b;
+  stroke-width: 1.8;
+}
+
+/* Foto de perfil salva em EditPerfil */
+.hev-foto-perfil {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}

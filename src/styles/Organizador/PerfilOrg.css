@@ -1,0 +1,423 @@
+/* Estilos exclusivos da tela do Organizador (PerfilOrg).
+   Todas as classes usam o prefixo org- para não conflitar com Principal.css.
+
+   Proporções internas baseadas no protótipo do Figma (1920px de largura).
+   Tamanho e posição dos cards iguais aos do perfil do usuário. */
+
+.pagina-org {
+  /* Mesma base do perfil do usuário (Principal.css) */
+  --pbase: clamp(0.72px, 0.06614vw, 1.5px);
+  --pu: var(--pbase);
+
+  /* Escala dos cards em relação ao protótipo (1920px). Com 0.647 os cards
+     ficam exatamente do mesmo tamanho dos do perfil do usuário. */
+  --org-escala: 0.647;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #ffffff;
+  color: #080808;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+}
+
+/* box-sizing: as medidas do protótipo já incluem borda e padding */
+.org-card-sediados,
+.org-card-eventos,
+.org-card-perfil,
+.org-capa-perfil,
+.org-evento,
+.org-avatar-perfil,
+.org-campo-descricao,
+.org-imagem-sediado,
+.org-imagem-evento {
+  box-sizing: border-box;
+}
+
+/* ÍCONES */
+
+.pagina-org .icone-menu {
+  width: calc(var(--pu) * 30);
+  height: calc(var(--pu) * 30);
+}
+
+.org-icone-evento {
+  width: calc(var(--pu) * 25);
+  height: calc(var(--pu) * 25);
+  flex-shrink: 0;
+}
+
+/* FOTO DE PERFIL */
+
+.org-icone-usuario {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.org-icone-usuario-padrao {
+  width: calc(var(--pu) * 76);
+  height: calc(var(--pu) * 76);
+  color: #28623b;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+
+.org-icone-capa {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.pagina-org .org-conteudo-principal {
+  --pu: calc(var(--pbase) * var(--org-escala));
+
+  flex: 1;
+  display: grid;
+  grid-template-columns: calc(var(--pbase) * 642) calc(var(--pu) * 690);
+  column-gap: calc(var(--pbase) * 104);
+  justify-content: start;
+  align-items: start;
+  align-content: center;
+  margin: 0;
+  padding: 0 0 calc(var(--pbase) * 40) calc(var(--pbase) * 87);
+}
+
+.org-coluna-esquerda {
+  width: calc(var(--pu) * 873);
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--pbase) * 37);
+  padding-top: 0;
+  min-width: 0;
+}
+
+/* TÍTULOS */
+
+.org-titulo-secao {
+  margin: 0 0 calc(var(--pu) * 35);
+  font-size: calc(var(--pu) * 40.5);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+/* CARDS DA COLUNA ESQUERDA */
+
+.org-card-sediados,
+.org-card-eventos {
+  width: 100%;
+  border: calc(var(--pu) * 1.5) solid #171717;
+  border-radius: calc(var(--pu) * 32);
+  background-color: #ffffff;
+}
+
+/* EVENTOS SEDIADOS */
+
+.org-card-sediados {
+  /* mesma altura do card "Meus Certificados" do perfil do usuário */
+  height: calc(var(--pbase) * 261.5);
+  padding: calc(var(--pu) * 28) calc(var(--pu) * 30) 0 calc(var(--pu) * 30);
+}
+
+.org-lista-sediados {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--pu) * 389));
+  gap: calc(var(--pu) * 35);
+  margin-left: calc(var(--pu) * -2);
+}
+
+.org-imagem-sediado {
+  display: block;
+  width: 100%;
+  height: calc(var(--pu) * 234);
+  border-radius: calc(var(--pu) * 22);
+  object-fit: cover;
+}
+
+/* PRÓXIMOS EVENTOS */
+
+.org-card-eventos {
+  /* mesma altura do card "Próximos Eventos" do perfil do usuário */
+  height: calc(var(--pbase) * 229.9);
+  padding: calc(var(--pu) * 28) calc(var(--pu) * 25) 0 calc(var(--pu) * 25);
+}
+
+.org-card-eventos .org-titulo-secao {
+  margin-bottom: calc(var(--pu) * 22);
+}
+
+.org-card-eventos .org-lista-eventos {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--pu) * 360));
+  gap: calc(var(--pu) * 50);
+  margin-left: calc(var(--pu) * 12);
+}
+
+.org-evento {
+  position: relative;
+  height: calc(var(--pu) * 205);
+  min-width: 0;
+  padding: calc(var(--pu) * 14) calc(var(--pu) * 14) 0;
+  border: calc(var(--pu) * 2) solid #c3d9cd;
+  border-radius: calc(var(--pu) * 20);
+  background-color: #e1ece6;
+}
+
+.org-evento h2 {
+  margin: 0 0 calc(var(--pu) * 18);
+  color: #111111;
+  font-size: calc(var(--pu) * 21.5);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.org-evento p {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pu) * 8);
+  height: calc(var(--pu) * 26);
+  margin: 0 0 calc(var(--pu) * 17);
+  color: #414141;
+  font-size: calc(var(--pu) * 20);
+}
+
+.org-evento p:last-of-type {
+  margin-bottom: 0;
+}
+
+.org-link-detalhes {
+  position: absolute;
+  right: calc(var(--pu) * 19);
+  bottom: calc(var(--pu) * 14);
+  color: #28623b;
+  font-size: calc(var(--pu) * 16);
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: underline;
+}
+
+.org-link-detalhes:hover {
+  color: #19472a;
+}
+
+/* PAINEL DO PERFIL */
+
+.org-card-perfil {
+  width: calc(var(--pu) * 690);
+  min-height: calc(var(--pu) * 944);
+  margin-top: calc(var(--pbase) * -45);
+  margin-left: calc(var(--pbase) * 40);
+  min-width: 0;
+  overflow: hidden;
+  border: calc(var(--pu) * 2) solid #171717;
+  border-radius: calc(var(--pu) * 46);
+  background-color: #ecfff7;
+}
+
+.org-capa-perfil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--pu) * 189);
+  overflow: hidden;
+  border-bottom: calc(var(--pu) * 2) solid #171717;
+  background-color: #ffffff;
+  color: #242126;
+}
+
+.org-conteudo-perfil {
+  padding: 0 calc(var(--pu) * 34) calc(var(--pu) * 20);
+}
+
+.org-identificacao-perfil {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--pu) * 27);
+  margin-top: calc(var(--pu) * -75);
+  margin-bottom: calc(var(--pu) * 26);
+}
+
+.org-avatar-perfil {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--pu) * 152);
+  height: calc(var(--pu) * 152);
+  overflow: hidden;
+  border: calc(var(--pu) * 4) solid #28623b;
+  border-radius: 50%;
+  background-color: #eeeeee;
+  color: #28623b;
+}
+
+.org-dados-usuario {
+  min-width: 0;
+  padding-top: calc(var(--pu) * 104);
+}
+
+.org-dados-usuario h2 {
+  margin: 0 0 calc(var(--pu) * 4);
+  font-size: calc(var(--pu) * 36);
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.org-dados-usuario p {
+  margin: 0;
+  color: #898f8c;
+  font-size: calc(var(--pu) * 30);
+  line-height: 1.2;
+}
+
+/* DESCRIÇÃO */
+
+.org-secao-descricao {
+  margin-bottom: calc(var(--pu) * 47);
+}
+
+.org-secao-descricao h3,
+.org-secao-participados h3 {
+  margin: 0 0 calc(var(--pu) * 26);
+  margin-left: calc(var(--pu) * 15);
+  font-size: calc(var(--pu) * 32);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.org-campo-descricao {
+  display: flex;
+  flex-direction: column;
+  width: calc(var(--pu) * 599);
+  min-height: calc(var(--pu) * 260);
+  margin-left: calc(var(--pu) * 8);
+  padding: calc(var(--pu) * 24) calc(var(--pu) * 16) calc(var(--pu) * 14);
+  border: calc(var(--pu) * 1.5) solid #a8cfbb;
+  border-radius: calc(var(--pu) * 16);
+  background-color: #f7fffb;
+}
+
+.org-texto-descricao {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  margin: 0;
+  overflow: hidden;
+  color: #3d3d3d;
+  font-size: calc(var(--pu) * 28);
+  line-height: calc(var(--pu) * 34);
+  overflow-wrap: anywhere;
+}
+
+.org-texto-descricao.org-aberto {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+}
+
+.org-ver-mais {
+  align-self: flex-end;
+  margin-top: auto;
+  margin-right: calc(var(--pu) * 13);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #28623b;
+  font-family: inherit;
+  font-size: calc(var(--pu) * 28);
+  font-weight: 500;
+  line-height: calc(var(--pu) * 34);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.org-ver-mais:hover {
+  color: #19472a;
+}
+
+/* EVENTOS PARTICIPADOS */
+
+.org-secao-participados {
+  width: 100%;
+  min-width: 0;
+}
+
+.org-secao-participados h3 {
+  margin-bottom: calc(var(--pu) * 15);
+}
+
+.org-imagens-eventos {
+  display: grid;
+  grid-template-columns: repeat(2, calc(var(--pu) * 286));
+  gap: calc(var(--pu) * 44);
+  margin-left: calc(var(--pu) * 8);
+}
+
+.org-imagem-evento {
+  display: block;
+  width: 100%;
+  height: calc(var(--pu) * 173);
+  border-radius: calc(var(--pu) * 22);
+  object-fit: cover;
+}
+
+/* OPÇÕES DO PERFIL (header compartilhado) */
+
+.pagina-org .header-opcoes {
+  position: relative;
+}
+
+.pagina-org .botao-opcoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.pagina-org .popup {
+  position: absolute;
+  top: calc(100% + var(--pu) * 10);
+  right: 0;
+  z-index: 1000;
+  width: calc(var(--pu) * 190);
+  padding: calc(var(--pu) * 6);
+  border: 1px solid #dddddd;
+  border-radius: calc(var(--pu) * 8);
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+}
+
+.pagina-org .popup button {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--pu) * 10);
+  width: 100%;
+  padding: calc(var(--pu) * 9) calc(var(--pu) * 10);
+  border: none;
+  border-radius: 5px;
+  background: transparent;
+  color: #333333;
+  text-align: left;
+  font-size: calc(var(--pu) * 14);
+  cursor: pointer;
+}
+
+.pagina-org .popup button:hover {
+  background-color: #f0f0f0;
+}
+
+.pagina-org .popup button svg {
+  width: calc(var(--pu) * 16);
+  height: calc(var(--pu) * 16);
+  flex-shrink: 0;
+}

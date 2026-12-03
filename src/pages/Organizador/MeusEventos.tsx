@@ -199,14 +199,14 @@ export default function MeusEventos() {
                   <button
                     type="button"
                     aria-label={`Ver ${e.nome}`}
-                    onClick={() => navigate(`/evento/${e.id}`)}
+                    onClick={() => navigate(`/EventoOrg/${e.id}`)}
                   >
                     <Eye size={26} />
                   </button>
                   <button
                     type="button"
                     aria-label={`Editar ${e.nome}`}
-                    onClick={() => navigate(`/editar-evento/${e.id}`)}
+                    onClick={() => navigate(`/EditarEvento/${e.id}`)}
                   >
                     <SquarePen size={26} />
                   </button>

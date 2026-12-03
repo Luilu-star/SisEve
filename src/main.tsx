@@ -21,10 +21,22 @@ import Pesquisa from "./pages/Pesquisa";
 import RedefinirSenha from "./pages/RedefinirSenha";
 import TelaEvento from "./pages/Usuario/TelaEvento";
 
-
+import PerfilOrg from "./pages/Organizador/PerfilOrg";
+import InscricoesOrg from "./pages/Organizador/InscricoesOrg";
+import EsperaOrg from "./pages/Organizador/EsperaOrg";
 import CriarEvento from "./pages/Organizador/CriarEvento";
 import MeusEventos from "./pages/Organizador/MeusEventos";
 import PrincipalOrg from "./pages/Organizador/PrincipalOrg";
+import EventoOrg from "./pages/Organizador/EventoOrg";
+import PesquisaOrg from "./pages/Organizador/PesquisaOrg";
+import VerTodosOrg from "./pages/Organizador/VerTodosOrg";
+import TelaEventoOrg from "./pages/Organizador/TelaEventoOrg";
+
+import GerenciamentoUsuarios from "./pages/Administrador/GerenciamentoUsuarios";
+import GerenciamentoEventos from "./pages/Administrador/GerenciamentoEventos";
+import TelaEventoAdm from "./pages/Administrador/TelaEventoAdm";
+import TelaEdicaoAdm from "./pages/Administrador/TelaEdicaoAdm";
+
 
 import "@fortawesome/fontawesome-free/css/all.min.css";
 import { BuscaProvider } from "./components/BuscaContext";
@@ -51,11 +63,25 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
           <Route path="/pesquisa" element={<Pesquisa />} />
           <Route path="/RedefinirSenha" element={<RedefinirSenha />} />
 
+          <Route path="/PerfilOrg" element={<PerfilOrg />} />
+          <Route path="/InscricoesOrg" element={<InscricoesOrg />} />
+          <Route path="/EsperaOrg" element={<EsperaOrg />} />
           <Route path="/MeusEventos" element={<MeusEventos />} />
           <Route path="/CriarEvento" element={<CriarEvento />} />
           <Route path="/PrincipalOrg" element={<PrincipalOrg />} />
+          <Route path="/PesquisaOrg" element={<PesquisaOrg />} />
+          <Route path="/VerTodosOrg" element={<VerTodosOrg />} />
+          <Route path="/EventoOrg/:id" element={<EventoOrg />} />
+
+          <Route path="/Usuarios" element={<GerenciamentoUsuarios />} />
+          <Route path="/EventosAdm" element={<GerenciamentoEventos />} />
+          
 
           <Route path="/evento/:id" element={<TelaEvento />} />
+          <Route path="/EditarEvento/:id" element={<TelaEventoOrg />} />
+          <Route path="/EventoAdm/:id" element={<TelaEventoAdm />} />
+          <Route path="/EditarEventoAdm/:id" element={<TelaEdicaoAdm />} />
+
         </Routes>
       </BrowserRouter>
     </BuscaProvider>

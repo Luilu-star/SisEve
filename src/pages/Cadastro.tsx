@@ -1,3 +1,4 @@
+
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Mail, User } from "lucide-react";
 import google from "../assets/google.png";
@@ -26,7 +27,12 @@ function Cadastro() {
                 <form
                     onSubmit={(e) => {
                         e.preventDefault();
-                        navigate("/cadastro/email");
+
+                        if (metodo === "email") {
+                            navigate("/cadastro/verificacao");
+                        } else {
+                            navigate("/cadastro/email");
+                        }
                     }}
                 >
                     <div className="cadastro-input">
@@ -39,7 +45,7 @@ function Cadastro() {
                                 metodo === "email"
                                     ? "E-mail"
                                     : metodo === "siap"
-                                    ? "SIAP"
+                                    ? "SIAPE"
                                     : "Matrícula"
                             }
                         />

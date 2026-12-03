@@ -1,0 +1,80 @@
+/* ===== HEADER ADMINISTRATIVO ===== */
+
+.header-adm {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 80px;
+  padding: 0; /* era 0 30px: a página já tem 40px de margem lateral */
+  background: #fff;
+  position: relative;
+  z-index: 10;
+}
+
+/* ÍCONE DO HEADER - SEMPRE VISÍVEL */
+
+.adm-botao-abrir {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  margin-left: -9px; /* compensa a folga interna do ícone e alinha com a tabela */
+  border: none;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.adm-botao-abrir svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 2;
+}
+
+/* BOTÃO DE FECHAR DENTRO DA LATERAL */
+
+.adm-botao-fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #111;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.adm-botao-fechar svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2;
+}
+
+.adm-botao-abrir:hover,
+.adm-botao-fechar:hover {
+  background: #f2f2f2;
+  border-radius: 8px;
+}
+
+/* Posição do header nas telas de admin.
+   Referência: telas de evento (TelaEdicaoAdm, TelaEventoAdm), que ficam mais acima.
+   As telas de gerenciamento têm margem extra no topo, então o header sobe 30px
+   (position: relative não empurra o conteúdo, só o header se move). */
+.ge-conteudo .header-adm,
+.gu-conteudo .header-adm {
+  top: -30px;
+}
+
+/* Telas de evento (visualizar e editar) do admin: a página não tem margem lateral,
+   então o header ganha o espaço para o botão ficar alinhado com a tabela do
+   gerenciamento. Vale para qualquer .header-adm dentro de .evento-page, sem
+   precisar de classe extra (as telas de usuário e organizador usam outros headers). */
+.evento-page .header-adm {
+  padding: 0 37px;
+}

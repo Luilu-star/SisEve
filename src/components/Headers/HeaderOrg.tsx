@@ -5,17 +5,40 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { useBusca } from "../BuscaContext";
 import "../../styles/Global.css";
 import IFCE from "../../assets/IFCE.webp";
+// Ajuste o caminho conforme a pasta onde você salvou o componente
+import Notificacao from "../Notificacao";
+import type { Notification } from "../Notificacao";
 
 // Rotas do menu lateral
 const itensMenu = [
   { rotulo: "Início", Icone: House, rota: "/PrincipalOrg" },
-  { rotulo: "Minhas Inscrições", Icone: CircleCheckBig, rota: "/Inscricoes" },
-  { rotulo: "Listas de espera", Icone: CalendarClock, rota: "/Espera" },
+  { rotulo: "Minhas Inscrições", Icone: CircleCheckBig, rota: "/InscricoesOrg" },
+  { rotulo: "Listas de espera", Icone: CalendarClock, rota: "/EsperaOrg" },
 ];
 
 // Tela de resultados da pesquisa (confira se é o mesmo caminho do seu arquivo de rotas)
-const ROTA_PESQUISA = "/Pesquisa";
+const ROTA_PESQUISA = "/PesquisaOrg";
 const ROTA_PRINCIPAL = "/PrincipalOrg";
+
+// Dados de exemplo: troque pela chamada à sua API quando tiver
+const notificacoesIniciais: Notification[] = [
+  {
+    id: 1,
+    title: "Inscrição efetivada",
+    content: "Vagas foram abertas no evento 'Hackaton IDEA' e sua inscrição foi efetivada.",
+    event: "Hackathon IDEA",
+    time: "10:00",
+    read: false,
+  },
+  {
+    id: 2,
+    title: "Inscrição efetivada",
+    content: "Vagas foram abertas no evento 'Hackaton IDEA' e sua inscrição foi efetivada.",
+    event: "Hackathon IDEA",
+    time: "09:30",
+    read: false,
+  },
+];
 
 // Props opcionais: só uma tela que queira controlar a pesquisa por conta própria
 // (como a VerTodos) precisa passá-las. Nesse caso o campo funciona como antes,
@@ -41,6 +64,11 @@ function Header({ busca: buscaLocal, onBuscaChange }: HeaderProps) {
   const [menuAberto, setMenuAberto] = useState(false);
   const campoRef = useRef<HTMLInputElement>(null);
 
+  // Notificações
+  const [notificacoesAbertas, setNotificacoesAbertas] = useState(false);
+  const [notificacoes, setNotificacoes] = useState<Notification[]>(notificacoesIniciais);
+  const sinoRef = useRef<HTMLButtonElement>(null);
+
   const naPesquisa = pathname.toLowerCase() === ROTA_PESQUISA.toLowerCase();
 
   // Ao ir para a tela de pesquisa o Header é recriado: devolve o foco ao campo,
@@ -63,8 +91,17 @@ function Header({ busca: buscaLocal, onBuscaChange }: HeaderProps) {
 
   const irPara = (rota: string) => {
     setMenuAberto(false);
+    setNotificacoesAbertas(false);
     setBusca(""); // limpa a pesquisa ao navegar pelo menu
     navigate(rota);
+  };
+
+  // Marca a notificação como lida ao clicar nela
+  const aoClicarNotificacao = (notificacao: Notification) => {
+    setNotificacoes((lista) =>
+      lista.map((n) => (n.id === notificacao.id ? { ...n, read: true } : n))
+    );
+    // se quiser levar para outra tela: setNotificacoesAbertas(false); navigate("/InscricoesOrg");
   };
 
   const aoDigitar = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -155,14 +192,34 @@ function Header({ busca: buscaLocal, onBuscaChange }: HeaderProps) {
             />
             <Search />
           </label>
-          <button className="icone-header" aria-label="Notificações">
-            <Bell />
-          </button>
+
+          {/* Sino + popup */}
+          <div className="notificacoes-wrapper" style={{ position: "relative", display: "flex" }}>
+            <button
+              ref={sinoRef}
+              className="icone-header"
+              aria-label="Notificações"
+              aria-expanded={notificacoesAbertas}
+              onClick={() => setNotificacoesAbertas((aberto) => !aberto)}
+            >
+              <Bell />
+            </button>
+
+            <Notificacao
+              open={notificacoesAbertas}
+              notifications={notificacoes}
+              onClose={() => setNotificacoesAbertas(false)}
+              onItemClick={aoClicarNotificacao}
+              anchorRef={sinoRef}
+            />
+          </div>
+
           <button
             className="perfil"
             onClick={() => {
               setBusca("");
-              navigate("/perfil");
+              setNotificacoesAbertas(false);
+              navigate("/PerfilOrg");
             }}
             aria-label="Perfil"
           >

@@ -17,8 +17,8 @@ import Header from "../../components/Headers/Header";
 import "../../styles/Usuario/Telas.css";
 import fundo from "../../assets/fundo.png";
 
-// Dados de exemplo (depois virão do backend)
-const eventos = [
+// eslint-disable-next-line react-refresh/only-export-components
+export const eventos = [
   {
     id: "1",
     titulo: "Tech MeetUp! – Hackaton voltado a causas ambientais.",
@@ -30,7 +30,9 @@ const eventos = [
     local: "Laboratório 4",
     organizador: "Prof. Michael Lopes",
     vagas: 20,
-    imagem: fundo, // troque pela imagem do Setembro Amarelo
+    imagem: fundo,
+    categoria: "Oficina", // ajuste para a categoria certa
+    status: "Ativo",
   },
 ];
 

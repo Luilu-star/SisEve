@@ -59,7 +59,7 @@ export default function PrincipalOrg() {
           <h1>Recentes</h1>
           <button
             className="org-ver-todos"
-            onClick={() => navigate("/Vertodos")}
+            onClick={() => navigate("/VerTodosOrg")}
           >
             Ver todos <ArrowRight />
           </button>

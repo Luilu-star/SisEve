@@ -19,9 +19,21 @@ import Pesquisa from "./pages/Pesquisa";
 import RedefinirSenha from "./pages/RedefinirSenha";
 import TelaEvento from "./pages/Usuario/TelaEvento";
 
+import InscricoesOrg from "./pages/Organizador/InscricoesOrg";
+import EsperaOrg from "./pages/Organizador/EsperaOrg";
 import MeusEventos from "./pages/Organizador/MeusEventos";
 import CriarEvento from "./pages/Organizador/CriarEvento";
 import PrincipalOrg from "./pages/Organizador/PrincipalOrg";
+import PerfilOrg from "./pages/Organizador/PerfilOrg";
+import EventoOrg from "./pages/Organizador/EventoOrg";
+import PesquisaOrg from "./pages/Organizador/PesquisaOrg";
+import VerTodosOrg from "./pages/Organizador/VerTodosOrg";
+import TelaEventoOrg from "./pages/Organizador/TelaEventoOrg";
+
+import GerenciamentoUsuarios from "./pages/Administrador/GerenciamentoUsuarios";
+import GerenciamentoEventos from "./pages/Administrador/GerenciamentoEventos";
+import TelaEventoAdm from "./pages/Administrador/TelaEventoAdm";
+import TelaEdicaoAdm from "./pages/Administrador/TelaEdicaoAdm";
 
 
 function Router() {
@@ -45,11 +57,24 @@ function Router() {
         <Route path="/pesquisa" element={<Pesquisa />} />
         <Route path="/RedefinirSenha" element={<RedefinirSenha />} />
 
+        <Route path="/PerfilOrg" element={<PerfilOrg />} />
+        <Route path="/InscricoesOrg" element={<InscricoesOrg />} />
+        <Route path="/EsperaOrg" element={<EsperaOrg />} />
         <Route path="/MeusEventos" element={<MeusEventos />} />
         <Route path="/CriarEvento" element={<CriarEvento />} />
         <Route path="/PrincipalOrg" element={<PrincipalOrg />} />
+        <Route path="/EventoOrg/:id" element={<EventoOrg />} />
+        <Route path="/PesquisaOrg" element={<PesquisaOrg />} />
+        <Route path="/VerTodosOrg" element={<VerTodosOrg />} />
 
+        <Route path="/Usuarios" element={<GerenciamentoUsuarios />} />
+        <Route path="/EventosAdm" element={<GerenciamentoEventos />} />
+
+        <Route path="/EditarEvento/:id" element={<TelaEventoOrg />} />
         <Route path="/evento/:id" element={<TelaEvento />} />
+
+        <Route path="/EventoAdm/:id" element={<TelaEventoAdm />} />
+        <Route path="/EditarEventoAdm/:id" element={<TelaEdicaoAdm />} />
 
       </Routes>
     </BrowserRouter>

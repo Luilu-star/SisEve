@@ -147,6 +147,7 @@
 
 /*EDIÇÃO DE PERFIL*/
 /* ===== PÁGINA ===== */
+
 .edit-page {
   display: flex;
   flex-direction: column;
@@ -173,9 +174,9 @@
   margin-top: calc(var(--u) * 32);
 }
 
-.edit-dados     { grid-area: dados; }
+.edit-dados { grid-area: dados; }
 .edit-descricao { grid-area: descricao; }
-.edit-lateral   { grid-area: lateral; }
+.edit-lateral { grid-area: lateral; }
 
 /* ===== TÍTULOS DE SEÇÃO ===== */
 .edit-titulo-secao {
@@ -282,10 +283,21 @@
   cursor: pointer;
 }
 
-.botao-cancelar        { background: #e04b3c; }
-.botao-cancelar:hover  { background: #cc4032; }
-.botao-salvar          { background: #28623b; }
-.botao-salvar:hover    { background: #1f4f30; }
+.botao-cancelar {
+  background: #e04b3c;
+}
+
+.botao-cancelar:hover {
+  background: #cc4032;
+}
+
+.botao-salvar {
+  background: #28623b;
+}
+
+.botao-salvar:hover {
+  background: #1f4f30;
+}
 
 /* ===== COLUNA DIREITA ===== */
 .edit-lateral {
@@ -346,7 +358,9 @@
   cursor: pointer;
 }
 
-.botao-alterar-foto:hover { background: #1f4f30; }
+.botao-alterar-foto:hover {
+  background: #1f4f30;
+}
 
 .botao-alterar-foto svg {
   width: calc(var(--u) * 24);
@@ -388,9 +402,11 @@
   margin-bottom: calc(var(--u) * 28);
 }
 
-.edit-evento:last-child { margin-bottom: 0; }
+.edit-evento:last-child {
+  margin-bottom: 0;
+}
 
-/* miniatura (placeholder) e botão de adicionar */
+/* Miniaturas e botão de adicionar */
 .edit-evento-imagem,
 .edit-evento-add {
   flex: 0 0 calc(var(--u) * 210);
@@ -411,9 +427,12 @@
   border: none;
   background: #d6e6df;
   cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
 }
 
-.edit-evento-add:hover { background: #c5dbd1; }
+.edit-evento-add:hover {
+  background: #c5dbd1;
+}
 
 .edit-evento-add svg {
   width: calc(var(--u) * 28);
@@ -421,7 +440,17 @@
   stroke-width: 3;
 }
 
-/* textos do evento */
+/* Botão desabilitado quando existem dois eventos */
+.edit-evento-add:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.edit-evento-add:disabled:hover {
+  background: #d6e6df;
+}
+
+/* Textos do evento */
 .edit-evento-info {
   flex: 1;
   min-width: 0;
@@ -447,7 +476,7 @@
   line-height: 1.3;
 }
 
-/* botão remover */
+/* ===== BOTÃO REMOVER ===== */
 .botao-remover {
   display: flex;
   flex-shrink: 0;
@@ -460,4 +489,222 @@
   width: calc(var(--u) * 32);
   height: calc(var(--u) * 32);
   stroke-width: 1.8;
+}
+
+/* =========================================
+   POPUP DE ADICIONAR EVENTOS
+========================================= */
+
+.popup-eventos-fundo {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  animation: aparecer-popup 0.2s ease;
+}
+
+.popup-eventos {
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  animation: subir-popup 0.2s ease;
+}
+
+/* ===== CABEÇALHO ===== */
+.popup-eventos-cabecalho {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 22px 24px 18px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.popup-eventos-cabecalho h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #111;
+}
+
+.popup-eventos-cabecalho p {
+  margin: 7px 0 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.popup-eventos-fechar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.popup-eventos-fechar:hover {
+  background: #f0f0f0;
+}
+
+.popup-eventos-fechar svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== CONTEÚDO ===== */
+.popup-eventos-conteudo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 24px;
+  overflow-y: auto;
+}
+
+.popup-eventos-legenda {
+  margin-bottom: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+}
+
+/* ===== ITEM DO EVENTO ===== */
+.popup-evento-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: 9px 11px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.popup-evento-item:hover {
+  background: #f7faf8;
+  border-color: #a6c5b3;
+}
+
+.popup-evento-item.selecionado {
+  background: #f0f7f3;
+  border-color: #28623b;
+}
+
+.popup-evento-item img {
+  width: 75px;
+  height: 47px;
+  flex-shrink: 0;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.popup-evento-nome {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #222;
+}
+
+.popup-evento-item input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  accent-color: #28623b;
+  cursor: pointer;
+}
+
+/* ===== LISTA VAZIA ===== */
+.popup-eventos-vazio {
+  padding: 25px 10px;
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* ===== RODAPÉ ===== */
+.popup-eventos-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 24px 20px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.popup-eventos-cancelar,
+.popup-eventos-adicionar {
+  min-height: 36px;
+  padding: 0 16px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.popup-eventos-cancelar {
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+}
+
+.popup-eventos-cancelar:hover {
+  background: #f2f2f2;
+}
+
+.popup-eventos-adicionar {
+  border: none;
+  background: #28623b;
+  color: #fff;
+}
+
+.popup-eventos-adicionar:hover:not(:disabled) {
+  background: #1f4f30;
+}
+
+.popup-eventos-adicionar:disabled {
+  background: #a5b9ab;
+  cursor: not-allowed;
+}
+
+/* ===== ANIMAÇÕES ===== */
+@keyframes aparecer-popup {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes subir-popup {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

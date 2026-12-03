@@ -1,0 +1,351 @@
+/* ===== Tokens ===== */
+.ge-layout {
+  --ge-verde: #2a6b3f;
+  --ge-verde-escuro: #1f5a34;
+  --ge-vermelho: #d93a3a;
+  --ge-texto: #1c1f1d;
+  --ge-texto-suave: #55605a;
+  --ge-tabela-fundo: #b9cfbf;
+  --ge-tabela-cabecalho: #a6c0ae;
+  --ge-campo-fundo: #cfe0d3;
+  --ge-borda: #9fb7a7;
+
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--ge-texto);
+  font-family: inherit;
+}
+
+/* ===== Conteúdo ===== */
+.ge-conteudo {
+  width: 100%;
+  padding: 24px 40px 48px;
+}
+
+/* ===== Barra de pesquisa e filtros ===== */
+.ge-barra {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.ge-busca {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(100%, 480px);
+  height: 52px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--ge-campo-fundo);
+  color: var(--ge-verde);
+}
+.ge-busca:focus-within { outline: 2px solid var(--ge-verde); outline-offset: 2px; }
+
+.ge-busca input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 18px;
+  color: var(--ge-texto);
+  outline: none;
+}
+.ge-busca input::placeholder { color: var(--ge-texto-suave); }
+
+.ge-filtros {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ge-filtro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 200px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--ge-campo-fundo);
+  color: var(--ge-texto);
+}
+.ge-filtro:focus-within { outline: 2px solid var(--ge-verde); outline-offset: 2px; }
+
+.ge-filtro-rotulo {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ge-filtro select {
+  appearance: none;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ge-texto);
+  outline: none;
+  cursor: pointer;
+}
+
+.ge-filtro > svg {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  pointer-events: none;
+}
+
+/* ===== Tabela ===== */
+.ge-tabela-wrapper {
+  margin-top: 28px;
+  border-radius: 16px;
+  background: var(--ge-tabela-fundo);
+  overflow-x: auto;
+}
+
+.ge-tabela th:first-child { border-top-left-radius: 16px; }
+.ge-tabela th:last-child  { border-top-right-radius: 16px; }
+
+.ge-tabela {
+  width: 100%;
+  min-width: 860px;
+  border-collapse: collapse;
+}
+
+.ge-tabela th {
+  padding: 16px 20px;
+  background: var(--ge-tabela-cabecalho);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.ge-tabela td {
+  padding: 14px 20px;
+  font-size: 15px;
+  vertical-align: middle;
+}
+
+.ge-tabela tbody tr + tr td { border-top: 1px solid rgba(31, 90, 52, 0.12); }
+
+/* Evento: foto + nome/local */
+.ge-nome {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+}
+
+.ge-imagem {
+  display: block;
+  flex-shrink: 0;
+  width: 65px;
+  height: 70px;
+  border: 1px solid #000;
+  border-radius: 2px;
+  background: #d9d9d9;
+  object-fit: cover;
+}
+
+.ge-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ge-info-nome { font-weight: 600; }
+.ge-info-local { font-size: 13px; color: var(--ge-texto-suave); }
+
+.ge-data {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* Pills de categoria e status */
+.ge-pill {
+  display: inline-block;
+  min-width: 96px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  white-space: nowrap;
+}
+.ge-pill--categoria { min-width: 120px; background: var(--ge-verde-escuro); color: #ffffff; }
+.ge-pill--ativo   { min-width: 72px; background: var(--ge-verde-escuro); color: #ffffff; }
+.ge-pill--inativo { min-width: 72px; background: var(--ge-vermelho); color: #ffffff; }
+
+.ge-vazio {
+  padding: 40px 20px !important;
+  text-align: center;
+  color: var(--ge-texto-suave);
+}
+
+/* ===== Ações (menu ⋮) ===== */
+.ge-col-acoes { width: 90px; text-align: center !important; }
+
+.ge-acoes { position: relative; display: inline-block; }
+
+.ge-btn-mais {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ge-texto);
+  cursor: pointer;
+}
+.ge-btn-mais:hover,
+.ge-btn-mais[aria-expanded="true"] { background: rgba(31, 90, 52, 0.15); }
+
+.ge-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 20;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--ge-borda);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+  text-align: left;
+}
+
+.ge-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  white-space: nowrap;
+  color: var(--ge-texto);
+  cursor: pointer;
+}
+.ge-menu button:hover { background: #eef4ef; }
+.ge-menu .ge-menu-perigo { color: var(--ge-vermelho); }
+.ge-menu .ge-menu-perigo:hover { background: #fdeeee; }
+
+/* ===== Popup de confirmação (desativar evento) ===== */
+.ge-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(20, 30, 24, 0.55);
+  backdrop-filter: blur(6px);
+  animation: ge-fade 0.15s ease-out;
+}
+
+.ge-modal {
+  width: min(100%, 640px);
+  padding: 22px 28px 26px;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: ge-subir 0.18s ease-out;
+}
+
+.ge-modal h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.ge-confirmar-texto { padding-left: 4px; }
+.ge-confirmar-texto p { margin: 0; }
+
+.ge-confirmar-pergunta {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.ge-confirmar-aviso {
+  margin-top: 6px !important;
+  font-size: 16px;
+  color: var(--ge-texto-suave);
+}
+
+.ge-confirmar-botoes {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 0 4px;
+}
+
+.ge-btn-cancelar,
+.ge-btn-perigo {
+  flex: 1;
+  max-width: 220px;
+  height: 46px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.ge-btn-cancelar {
+  border: 1px solid #c4d6ca;
+  background: #e0ece5;
+  color: var(--ge-verde-escuro);
+}
+.ge-btn-cancelar:hover { background: #d1e3d8; }
+
+.ge-btn-perigo {
+  border: none;
+  background: #d94c3f;
+  color: #ffffff;
+}
+.ge-btn-perigo:hover { background: #c23c30; }
+
+/* Foco visível para teclado */
+.ge-layout :is(button, a, select, input):focus-visible {
+  outline: 2px solid var(--ge-verde);
+  outline-offset: 2px;
+}
+
+@keyframes ge-fade  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ge-subir { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ge-overlay, .ge-modal { animation: none; }
+}
+
+/* ===== Responsivo ===== */
+
+/* No desktop a tabela cabe na tela: sem overflow, o menu ⋮ não é cortado */
+@media (min-width: 901px) {
+  .ge-tabela-wrapper { overflow: visible; }
+}
+
+@media (max-width: 900px) {
+  .ge-conteudo { padding: 20px 16px 40px; }
+  .ge-filtro { width: 100%; }
+  .ge-filtros { width: 100%; }
+  .ge-modal { padding: 24px 20px; }
+  .ge-modal h2 { font-size: 22px; }
+  .ge-confirmar-botoes { flex-direction: column-reverse; }
+  .ge-btn-cancelar, .ge-btn-perigo { max-width: none; height: 46px; }
+}

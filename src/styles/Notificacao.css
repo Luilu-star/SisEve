@@ -1,0 +1,153 @@
+/* O elemento pai (wrapper do sino) precisa ter position: relative */
+.notif-popup {
+  --notif-green: #2e6b45;
+  --notif-green-soft: #e3efe7;
+  --notif-red: #e53935;
+  --notif-text: #1f2a24;
+  --notif-muted: #6b7a72;
+  --notif-border: #e6e9e7;
+
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 1000;
+  width: 340px;
+  max-width: calc(100vw - 24px);
+  max-height: 380px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  animation: notif-in 0.15s ease-out;
+}
+
+@keyframes notif-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notif-popup__title {
+  margin: 0;
+  padding: 12px 14px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--notif-text);
+}
+
+.notif-popup__empty {
+  margin: 0;
+  padding: 24px 14px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--notif-muted);
+}
+
+.notif-popup__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+}
+
+/* Item */
+.notif-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 14px;
+  border: 0;
+  border-top: 1px solid var(--notif-border);
+  background: #fff;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.notif-item:hover {
+  background: var(--notif-green-soft);
+}
+
+/* Bolinha vermelha de não lida */
+.notif-item--unread::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--notif-red);
+}
+
+.notif-item__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.notif-item__title {
+  font-size: 0.8rem;
+  color: var(--notif-text);
+}
+
+.notif-item__time {
+  font-size: 0.65rem;
+  color: var(--notif-muted);
+  white-space: nowrap;
+  margin-right: 12px; /* espaço para a bolinha */
+}
+
+.notif-item__text {
+  margin: 0 0 2px;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: var(--notif-text);
+}
+
+.notif-item__avatar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #3a3f3c;
+  color: #fff;
+  overflow: hidden;
+}
+
+.notif-item__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Celular: popup ocupa a largura da tela */
+@media (max-width: 480px) {
+  .notif-popup {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+}
